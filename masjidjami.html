@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masjid Jami' Ma'wal Waritsin — Salatiga, Jawa Tengah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            emeraldDeep: '#0B3B2D',
+            emeraldMid: '#14533E',
+            goldAccent: '#C9A24B',
+            goldLight: '#E8D39E',
+            sandBg: '#FAF8F5',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-sandBg text-slate-800 antialiased selection:bg-goldAccent selection:text-white">
+
+  <!-- Top Announcement Bar (dari trial) -->
+  <div class="bg-emeraldDeep text-goldLight text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center gap-2 text-center sm:text-left">
+        <i class="fa-solid fa-location-dot text-goldAccent"></i>
+        <span>Dsn. Wiroyudan, Kel. Tingkir Tengah, Kec. Tingkir, Kota Salatiga, Jawa Tengah</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/6285799065212" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-emerald-400"></i> +62 857-9906-5212
+        </a>
+        <span class="hidden md:inline text-white/25">|</span>
+        <span id="topHijriDate" class="hidden md:inline text-goldLight">Kalender Hijriah</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-emeraldDeep/95 backdrop-blur-md text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full overflow-hidden border-2 border-goldAccent bg-white shadow-lg group-hover:scale-105 transition-transform">
+            <img src="masjid.jpg" alt="Logo Masjid Jami' Ma'wal Waritsin" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wide text-white leading-none">Ma'wal Waritsin</span>
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-goldLight mt-1">Masjid Jami' • Salatiga</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+          <a href="#beranda" class="hover:text-goldAccent transition-colors">Beranda</a>
+          <a href="#jadwal-sholat" class="hover:text-goldAccent transition-colors">Jadwal Sholat</a>
+          <a href="#profil" class="hover:text-goldAccent transition-colors">Sejarah & Profil</a>
+          <a href="#program" class="hover:text-goldAccent transition-colors">Program</a>
+          <a href="#galeri" class="hover:text-goldAccent transition-colors">Galeri</a>
+          <a href="#lokasi" class="hover:text-goldAccent transition-colors">Lokasi</a>
+          <button type="button" onclick="openDonationModal()" class="px-5 py-2.5 rounded-full bg-goldAccent text-emeraldDeep font-semibold hover:bg-goldLight transition-all shadow-md cursor-pointer">
+            Infaq & Donasi
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 focus:outline-none">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-emeraldDeep border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#beranda" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-white/10">Beranda</a>
+      <a href="#jadwal-sholat" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-white/10">Jadwal Sholat</a>
+      <a href="#profil" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-white/10">Sejarah & Profil</a>
+      <a href="#program" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-white/10">Program & Kajian</a>
+      <a href="#galeri" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-white/10">Galeri</a>
+      <a href="#lokasi" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-white/10">Lokasi</a>
+      <button type="button" onclick="openDonationModal()" class="w-full mt-3 text-center py-3 rounded-xl bg-goldAccent text-emeraldDeep font-semibold">
+        Infaq & Donasi
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative min-h-[88vh] flex items-center py-12 overflow-hidden bg-emeraldDeep text-white">
+    <div class="absolute inset-0">
+      <img src="masjidlama.png" alt="Masjid Jami' Ma'wal Waritsin Salatiga" class="w-full h-full object-cover opacity-35 scale-105" />
+      <div class="absolute inset-0 bg-gradient-to-b from-emeraldDeep/85 via-emeraldDeep/75 to-emeraldDeep"></div>
+      <div class="absolute inset-0 islamic-pattern opacity-15"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6 reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-goldAccent/40 backdrop-blur-sm text-goldLight text-xs sm:text-sm font-medium">
+          <span class="w-2 h-2 rounded-full bg-goldAccent animate-ping"></span>
+          <span>Wiroyudan, Tingkir • Kota Salatiga, Jawa Tengah</span>
+        </div>
+
+        <p class="font-arabic text-2xl sm:text-3xl text-goldLight tracking-wide">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+          Masjid Jami' <span class="text-goldAccent">Ma'wal Waritsin</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+          Pusat peribadahan, pembinaan umat, dan syiar Islam yang damai serta memakmurkan masyarakat Wiroyudan, Tingkir, Kota Salatiga sejak tahun 1977.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#jadwal-sholat" class="px-7 py-3.5 rounded-full bg-goldAccent text-emeraldDeep font-semibold hover:bg-goldLight transition-all shadow-lg shadow-black/25 flex items-center gap-2">
+            <span>Lihat Jadwal Sholat</span>
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+          </a>
+          <a href="#lokasi" class="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-medium transition-all backdrop-blur-sm flex items-center gap-2">
+            <i class="fa-solid fa-map-location-dot text-goldAccent"></i>
+            <span>Lokasi Masjid</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-goldAccent">1977</p>
+            <p class="text-xs text-slate-300 mt-0.5">Tahun Berdiri</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-goldAccent">5 Waktu</p>
+            <p class="text-xs text-slate-300 mt-0.5">Sholat Berjamaah & Kultum</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-goldAccent">Tingkir</p>
+            <p class="text-xs text-slate-300 mt-0.5">Kota Salatiga, Jateng</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right Card: Next Prayer Countdown -->
+      <div class="lg:col-span-5 reveal">
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-goldAccent/20 blur-2xl"></div>
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-goldLight font-semibold">Waktu Sholat Berikutnya</span>
+              <h2 id="nextPrayerName" class="font-serif text-3xl font-bold text-white mt-1">Memuat...</h2>
+            </div>
+            <div class="text-right">
+              <span id="liveClock" class="font-mono text-2xl sm:text-3xl font-bold text-goldAccent">00:00:00</span>
+              <span class="block text-xs text-slate-300">WIB • Salatiga</span>
+            </div>
+          </div>
+
+          <div class="my-6 bg-emeraldDeep/70 rounded-2xl p-5 border border-goldAccent/30 text-center">
+            <p class="text-xs uppercase tracking-widest text-slate-300">Menuju Adzan</p>
+            <p id="countdownTimer" class="font-mono text-3xl sm:text-4xl font-bold text-white tracking-wider mt-1">-- : -- : --</p>
+            <p id="nextPrayerTimeLabel" class="text-xs text-goldLight mt-2">Pukul --:-- WIB</p>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-200">
+            <div>
+              <p id="gregorianDate" class="font-medium">Memuat tanggal...</p>
+              <p id="hijriDate" class="text-goldLight mt-0.5">Kalender Hijriah</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-medium">
+              Aladhan API • Kemenag RI
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Highlight Cards -->
+  <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 z-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+      <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-mosque"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-bold text-emeraldDeep">Arsitektur & Interior</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Suasana ibadah yang bersih, sejuk, dan khusyuk bagi jamaah & musafir.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-goldAccent/15 text-amber-700 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-book-quran"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-bold text-emeraldDeep">Pendidikan & TPQ</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Membina generasi Qur'ani anak-anak usia TK & SD di Wiroyudan, Tingkir.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-handshake-angle"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-bold text-emeraldDeep">Sosial & Dakwah</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Kajian rutin, bakti sosial, dan penguatan ukhuwah masyarakat Salatiga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jadwal Sholat Real-Time (API Aladhan.com) -->
+  <section id="jadwal-sholat" class="pt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-10 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-emeraldMid">Jadwal Ibadah Harian</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Waktu Sholat Kota Salatiga</h2>
+          <p class="text-sm text-slate-500 mt-1">Data waktu sholat otomatis diperbarui melalui <span class="font-semibold text-emeraldMid">API Aladhan.com</span> (Metode Kementerian Agama Republik Indonesia).</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500 bg-sandBg px-4 py-2.5 rounded-xl border border-slate-200/70">
+          <i class="fa-solid fa-location-dot text-goldAccent"></i>
+          <span id="locationMeta">Tingkir, Salatiga • Asia/Jakarta (WIB)</span>
+        </div>
+      </div>
+
+      <!-- 6 Prayer Cards (Imsak + 5 Waktu) -->
+      <div id="prayerGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-8"></div>
+
+      <div id="apiStatusNote" class="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span>* Iqamah dilaksanakan 10–15 menit setelah adzan dikumandangkan.</span>
+        <span id="apiSyncStatus" class="text-emeraldMid font-medium">Menghubungkan ke api.aladhan.com...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sejarah & Profil Masjid -->
+  <section id="profil" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 relative reveal">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-7">
+            <img src="masjidlama.png" alt="Dokumentasi Masjid Jami' Ma'wal Waritsin" class="w-full h-80 sm:h-96 object-cover rounded-3xl shadow-lg" />
+          </div>
+          <div class="col-span-5 pt-10">
+            <img src="bangunan.jpg" alt="Bangunan Masjid Jami' Ma'wal Waritsin" class="w-full h-80 sm:h-96 object-cover rounded-3xl shadow-lg" />
+          </div>
+        </div>
+        <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:left-8 bg-emeraldDeep text-white p-6 rounded-2xl shadow-xl border border-goldAccent/30 max-w-xs">
+          <p class="font-arabic text-xl text-goldAccent">إِنَّمَا يَعْمُرُ مَسَاجِدَ اللَّهِ</p>
+          <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+            "Hanya yang memakmurkan masjid-masjid Allah ialah orang-orang yang beriman kepada Allah dan Hari Kemudian..." (QS. At-Taubah: 18)
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent">Sejarah & Profil Masjid</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldDeep leading-tight">
+          Sejarah Singkat Masjid Jami' Ma'wal Waritsin Salatiga
+        </h2>
+        <p class="text-slate-600 leading-relaxed">
+          Berdiri sejak tahun <strong>1977</strong> di kawasan <strong>Wiroyudan, Kelurahan Tingkir, Kecamatan Tingkir, Kota Salatiga</strong>, <strong>Masjid Jami' Ma'wal Waritsin</strong> telah menjadi pilar penting spiritual dan sosial masyarakat setempat.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Nama <em>Ma'wal Waritsin</em> mencerminkan semangat sebagai tempat kembali dan pewaris nilai-nilai luhur ajaran Islam yang rahmatan lil 'alamin. Dari generasi ke generasi, masjid ini terus memberikan pelayanan ibadah, pendidikan Al-Qur'an, dan kegiatan sosial bagi warga maupun musafir yang melintas di Salatiga.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+            <h3 class="font-bold text-emeraldDeep text-sm flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-goldAccent"></span>
+              Visi Utama
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Menjadi masjid jami' di Tingkir, Salatiga yang makmur, ramah jamaah, transparan, dan berdaya guna bagi umat.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+            <h3 class="font-bold text-emeraldDeep text-sm flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emeraldMid"></span>
+              Misi Dakwah
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Menghidupkan kajian rutin, membina generasi Qur'ani melalui TPQ, serta menguatkan solidaritas sosial warga.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program & Kegiatan Rutin -->
+  <section id="program" class="py-20 bg-emeraldDeep text-white relative overflow-hidden">
+    <div class="absolute inset-0 islamic-pattern opacity-10"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldLight">Agenda Kemakmuran Masjid</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Program & Kegiatan Rutin</h2>
+        <p class="text-sm text-slate-300 mt-3">Mari ramaikan masjid dengan hadir dalam sholat berjamaah, majelis ilmu, dan pendidikan Al-Qur'an di Wiroyudan, Salatiga.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:-translate-y-1 transition-all reveal">
+          <div class="w-12 h-12 rounded-2xl bg-goldAccent/20 text-goldAccent flex items-center justify-center mb-5 text-xl">
+            <i class="fa-solid fa-mosque"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Setiap Hari • Waktu Adzan</span>
+          <h3 class="font-serif text-2xl font-bold mt-1">Sholat 5 Waktu & Kultum</h3>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">Sholat berjamaah lima waktu yang dilengkapi kultum singkat setelah Subuh dan Maghrib bersama para asatidz setempat.</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:-translate-y-1 transition-all reveal">
+          <div class="w-12 h-12 rounded-2xl bg-goldAccent/20 text-goldAccent flex items-center justify-center mb-5 text-xl">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Pekan Ke-2 & Ke-4 • 05.30 WIB</span>
+          <h3 class="font-serif text-2xl font-bold mt-1">Kajian Ahad Pahing</h3>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">Kajian rutin membahas kitab kuning, fiqih keseharian, dan pembinaan keislaman bersama jamaah dan warga Salatiga.</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:-translate-y-1 transition-all reveal">
+          <div class="w-12 h-12 rounded-2xl bg-goldAccent/20 text-goldAccent flex items-center justify-center mb-5 text-xl">
+            <i class="fa-solid fa-book-quran"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Senin – Sabtu • 17.30 – 19.00 WIB</span>
+          <h3 class="font-serif text-2xl font-bold mt-1">TPQ & Pendidikan Anak</h3>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">Pembelajaran baca tulis Al-Qur'an metode Iqro' dan tartil serta pembinaan akhlak bagi anak-anak usia TK dan SD.</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 hover:-translate-y-1 transition-all reveal">
+          <div class="w-12 h-12 rounded-2xl bg-goldAccent/20 text-goldAccent flex items-center justify-center mb-5 text-xl">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider text-goldLight font-semibold">Sosial & ZISWAF</span>
+          <h3 class="font-serif text-2xl font-bold mt-1">Bakti Sosial & Santunan</h3>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">Pengelolaan infaq, zakat, serta kegiatan sosial kemasyarakatan untuk membantu warga dan jamaah yang membutuhkan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri Masjid dengan Filter (dari trial + foto lokal) -->
+  <section id="galeri" class="py-20 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAccent">Dokumentasi Visual</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Galeri Masjid & Kegiatan</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="gallery-filter-btn active-filter px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">Semua</button>
+          <button type="button" data-filter="interior" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">Bangunan & Masjid</button>
+          <button type="button" data-filter="kegiatan" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">Kegiatan & Kajian</button>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+        <div class="gallery-item interior group relative overflow-hidden rounded-2xl h-72 shadow-md bg-slate-100">
+          <img src="masjidlama.png" alt="Dokumentasi Masjid Jami' Ma'wal Waritsin" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-5">
+            <div>
+              <p class="text-white font-semibold text-sm">Masjid Jami' Ma'wal Waritsin</p>
+              <p class="text-goldLight text-xs">Wiroyudan, Tingkir, Salatiga</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item interior group relative overflow-hidden rounded-2xl h-72 shadow-md bg-slate-100">
+          <img src="bangunan.jpg" alt="Arsitektur Bangunan Masjid" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-5">
+            <div>
+              <p class="text-white font-semibold text-sm">Bangunan & Fasilitas</p>
+              <p class="text-goldLight text-xs">Area Ibadah Jamaah</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item kegiatan group relative overflow-hidden rounded-2xl h-72 shadow-md bg-slate-100">
+          <img src="kajian rutin.jpg" alt="Kajian Rutin Jamaah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-5">
+            <div>
+              <p class="text-white font-semibold text-sm">Kajian Rutin Pekanan</p>
+              <p class="text-goldLight text-xs">Majelis Ilmu & Dakwah</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item kegiatan group relative overflow-hidden rounded-2xl h-72 shadow-md bg-slate-100">
+          <img src="tpq.jpg" alt="Kegiatan TPQ dan Pendidikan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-5">
+            <div>
+              <p class="text-white font-semibold text-sm">TPQ & Pembinaan Santri</p>
+              <p class="text-goldLight text-xs">Pendidikan Al-Qur'an Anak</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infaq & Lokasi -->
+  <section id="infaq" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Kartu Infaq & Donasi -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-emeraldDeep to-emeraldMid text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between reveal">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-goldAccent/20 text-goldLight text-xs font-semibold uppercase tracking-wider">Infaq & Jariyah</span>
+          <h2 class="font-serif text-3xl font-bold mt-3">Salurkan Infaq Terbaik Anda</h2>
+          <p class="text-xs sm:text-sm text-slate-200 mt-3 leading-relaxed">
+            Dukung pemeliharaan, operasional, pendidikan TPQ, dan kegiatan sosial Masjid Jami' Ma'wal Waritsin Salatiga.
+          </p>
+
+          <div class="mt-6 bg-white/10 border border-white/20 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-goldLight uppercase tracking-wider font-semibold">Bank Syariah Indonesia (BSI)</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200">Resmi DKM</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <p id="rekeningNumber" class="font-mono text-xl sm:text-2xl font-bold tracking-wider text-white">7123 4567 89</p>
+              <button id="copyRekBtn" type="button" class="px-3.5 py-2 rounded-xl bg-goldAccent text-emeraldDeep text-xs font-bold hover:bg-goldLight transition-colors shrink-0 cursor-pointer">
+                Salin No. Rek
+              </button>
+            </div>
+            <p class="text-xs text-slate-300">a.n. <strong>DKM Ma'wal Waritsin Salatiga</strong></p>
+          </div>
+          <p id="copyFeedback" class="text-xs text-goldLight mt-2 h-4"></p>
+        </div>
+
+        <div class="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+          <span>WA: <strong class="text-white">+62 857-9906-5212</strong></span>
+          <button type="button" onclick="openDonationModal()" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition cursor-pointer">
+            Konfirmasi Donasi
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Lokasi & Peta Tingkir Tengah, Salatiga -->
+      <div id="lokasi" class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-100 shadow-xl flex flex-col justify-between reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-emeraldMid">Lokasi & Sekretariat</span>
+          <h2 class="font-serif text-3xl font-bold text-emeraldDeep mt-1">Kunjungi Masjid Kami</h2>
+          <p class="text-sm text-slate-600 mt-2">
+            Dsn. Wiroyudan, Kel. Tingkir Tengah, Kec. Tingkir, Kota Salatiga, Jawa Tengah 50746.
+          </p>
+
+          <div class="mt-5 rounded-2xl overflow-hidden border border-slate-200 h-64">
+            <iframe
+              title="Peta Lokasi Masjid Jami' Ma'wal Waritsin Tingkir Tengah Salatiga"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=110.5060%2C-7.3600%2C110.5290%2C-7.3430&amp;layer=mapnik&amp;marker=-7.3515%2C110.5175"
+              class="w-full h-full border-0"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+          <div>
+            <p class="font-semibold text-emeraldDeep">Sekretariat Masjid • info@mawalwaristin.or.id</p>
+            <p>Buka Setiap Hari • Melayani Jamaah & Musafir</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Masjid+Jami+Mawal+Waritsin+Tingkir+Tengah+Salatiga" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-emeraldDeep text-white font-semibold hover:bg-emeraldMid transition-colors">
+            Buka di Google Maps →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-emeraldDeep text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-serif text-2xl font-bold text-white">Masjid Jami' Ma'wal Waritsin</p>
+        <p class="text-xs text-goldLight mt-1">Wiroyudan, Tingkir, Kota Salatiga • Sejak 1977</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/6285799065212" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-goldAccent hover:text-emeraldDeep transition text-white">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/share/1EdpuWJvqF/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-goldAccent hover:text-emeraldDeep transition text-white">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/al_majadzib.wiroyudan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-goldAccent hover:text-emeraldDeep transition text-white">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+
+      <div class="text-xs text-center md:text-right space-y-1">
+        <p>© <span id="currentYear"></span> Masjid Jami' Ma'wal Waritsin Salatiga.</p>
+        <p class="text-slate-400">Jadwal Sholat Real-Time oleh Aladhan API (Kemenag RI).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Donation Modal (dari trial) -->
+  <div id="donationModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative text-slate-800">
+      <button type="button" onclick="closeDonationModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl p-1 cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 bg-goldAccent/20 text-emeraldDeep rounded-full flex items-center justify-center text-2xl mx-auto mb-3">
+          <i class="fa-solid fa-hand-holding-dollar"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Infaq & Donasi Digital</h3>
+        <p class="text-xs text-slate-500 mt-1">Pemeliharaan, operasional, dan kegiatan Masjid Jami' Ma'wal Waritsin Salatiga</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bg-sandBg p-4 rounded-2xl border border-slate-200">
+          <span class="block text-xs font-semibold text-emeraldMid">Bank Syariah Indonesia (BSI)</span>
+          <div class="flex justify-between items-center mt-1.5">
+            <span id="modalRekNumber" class="font-mono font-bold text-emeraldDeep text-lg">7123 4567 89</span>
+            <button type="button" id="modalCopyBtn" class="bg-emeraldDeep hover:bg-emeraldMid text-white text-xs px-3 py-1.5 rounded-lg transition font-semibold cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i>Salin
+            </button>
+          </div>
+          <span class="block text-xs text-slate-500 mt-1.5">a.n. DKM Ma'wal Waritsin Salatiga</span>
+        </div>
+
+        <div class="bg-sandBg p-4 rounded-2xl border border-slate-200">
+          <span class="block text-xs font-semibold text-emeraldMid">Konfirmasi Donasi via WhatsApp</span>
+          <p class="text-xs text-slate-600 mt-1">Kirimkan bukti transfer ke WhatsApp resmi sekretariat masjid.</p>
+          <a href="https://wa.me/6285799065212?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20infaq%2Fdonasi%20untuk%20Masjid%20Jami'%20Ma'wal%20Waritsin%20Salatiga." target="_blank" rel="noopener noreferrer" class="mt-3 block w-full bg-emeraldDeep hover:bg-emeraldMid text-white text-center py-2.5 rounded-xl text-xs font-semibold shadow transition">
+            <i class="fa-brands fa-whatsapp mr-1"></i> Konfirmasi ke WhatsApp (+62 857-9906-5212)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-emeraldDeep text-white px-5 py-3 rounded-xl shadow-2xl text-xs sm:text-sm flex items-center gap-3 border border-goldAccent/40">
+    <i class="fa-solid fa-circle-check text-goldAccent text-base"></i>
+    <span id="toastMsg">Nomor rekening berhasil disalin!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

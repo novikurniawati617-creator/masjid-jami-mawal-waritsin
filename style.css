@@ -1,0 +1,65 @@
+/* Custom Patterns, Filters & Animations - Masjid Jami' Ma'wal Waritsin Salatiga */
+
+.islamic-pattern {
+  background-image: radial-gradient(#C9A24B 1.15px, transparent 1.15px),
+                    radial-gradient(#C9A24B 1.15px, transparent 1.15px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Active Prayer Card Glow */
+.prayer-card-active {
+  background: linear-gradient(145deg, #0B3B2D 0%, #14533E 100%) !important;
+  color: #ffffff !important;
+  border-color: #C9A24B !important;
+  box-shadow: 0 14px 28px -8px rgba(11, 59, 45, 0.35);
+  transform: translateY(-4px);
+}
+
+.prayer-card-active .prayer-label {
+  color: #E8D39E !important;
+}
+
+.prayer-card-active .prayer-time {
+  color: #ffffff !important;
+}
+
+.prayer-card-active .prayer-badge {
+  display: inline-block !important;
+}
+
+.prayer-card {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.prayer-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Gallery Filter Buttons */
+.gallery-filter-btn {
+  background-color: #F3EFE6;
+  color: #334155;
+}
+
+.gallery-filter-btn:hover {
+  background-color: #E8D39E;
+  color: #0B3B2D;
+}
+
+.gallery-filter-btn.active-filter {
+  background-color: #0B3B2D;
+  color: #ffffff;
+}
